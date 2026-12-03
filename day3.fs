@@ -10,7 +10,7 @@ module Day3 =
             ".##.#";
         |]
 
-    let parseInput = List.ofSeq >> List.map (Seq.map ((=) '#') >> List.ofSeq)
+    let parseInput = Seq.map (Seq.map ((=) '#') >> List.ofSeq) >> List.ofSeq
 
     let countSquares extraFilter (grid:list<list<bool>>) =
         let treesInRow r = List.mapi (curry id) >> List.filter snd >> List.map (fun (i,_) -> (r,i))
