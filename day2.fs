@@ -16,9 +16,8 @@ module Day2 =
 
     let part2 input = 
         let counts=input |> Seq.countBy id |> Map.ofSeq
-        let actualize = Seq.filter (flip Map.containsKey counts)
         let loops = Seq.map (flip Map.find counts) >> Seq.sumBy (fun x -> 6*(x-1))
-        let (a,b) = "rvbgyo" |> actualize |> both part1 loops
+        let (a,b) = "rvbgyo" |> Seq.filter (flip Map.containsKey counts) |> both part1 loops
         a+b
 
     let solve: string seq -> string = 
