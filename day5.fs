@@ -7,8 +7,6 @@ module Day5 =
         [|"[9] [*9] [/2] [1->9] [oct] [bksp]"|]
 
     let parse s =
-        //let rec digits n = if n=0 then [] else digits (n/10) @ [n%10]
-        //let number = List.reduce (fun a b -> a*10+b)
         let parseOp op =
             match op with
             | s when String.length s = 1 -> ((*) 10) >> (+) (int s)
