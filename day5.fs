@@ -38,6 +38,6 @@ module Day5 =
         
 
     let solve: string seq -> string = 
-        parse >> both part1 part2 >> output
+        timed (parse >> both (timed part1) (timed part2)) >> outputTimed
 
     let test = input |> solve
