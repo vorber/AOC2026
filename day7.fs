@@ -58,7 +58,7 @@ module Day7 =
                 |> Map.ofSeq
             normalize { Coefs = coefs; Rhs = pc * r.Rhs - c * p.Rhs }
 
-    let reduce: Row list -> Map<string, Row> =
+    let reduce =
         Map.empty
         |> List.fold (fun pivots r ->
             let reduced = pivots |> Map.fold (fun r v p -> eliminate v r p) r
